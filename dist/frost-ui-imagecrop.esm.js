@@ -23,7 +23,7 @@ function getOrientation(data, reset = false) {
 		if ((marker & 65280) !== 65280 || length < 2 || end > view.byteLength) throw new Error("Invalid JPEG metadata.");
 		const start = offset + 4;
 		offset = end;
-		if (marker !== 65505 || length < 8 || view.getUint32(start) !== 1165519206 || view.getUint16(start + 4) !== 0) continue;
+		if (marker !== 65505 || length < 8 || view.getUint32(start) !== 0x45786966 || view.getUint16(start + 4) !== 0) continue;
 		const tiff = start + 6;
 		if (tiff + 8 > end) throw new Error("Truncated EXIF metadata.");
 		const order = view.getUint16(tiff);
@@ -254,8 +254,8 @@ var ImageCrop = class extends BaseComponent {
 					5,
 					7
 				].includes(orientation);
-				this.#previewWidth = Math.min(this.options.previewWidth, this.options.maxPreviewWidth ?? Infinity);
-				this.#previewHeight = Math.min(this.options.previewHeight, this.options.maxPreviewHeight ?? Infinity);
+				this.#previewWidth = Math.min(this.options.previewWidth, this.options.maxPreviewWidth ?? 1e400);
+				this.#previewHeight = Math.min(this.options.previewHeight, this.options.maxPreviewHeight ?? 1e400);
 				this.#canvasWidth = width;
 				this.#canvasHeight = height;
 				this.#offsetX = x ?? this.#canvasWidth / 2;
@@ -328,8 +328,8 @@ var ImageCrop = class extends BaseComponent {
 			height = size.height ?? size.width / ratio;
 		}
 		const ratio = width / height;
-		const maxWidth = this.options.maxWidth ?? Infinity;
-		const maxHeight = this.options.maxHeight ?? Infinity;
+		const maxWidth = this.options.maxWidth ?? 1e400;
+		const maxHeight = this.options.maxHeight ?? 1e400;
 		width = Math.min(width, maxWidth, maxHeight * ratio);
 		height = Math.min(height, maxHeight, maxWidth / ratio);
 		width = Math.max(1, Math.floor(width));

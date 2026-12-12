@@ -13,12 +13,12 @@ Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 	var __hasOwnProp = Object.prototype.hasOwnProperty;
 	var __copyProps = (to, from, except, desc) => {
 		if (from && typeof from === "object" || typeof from === "function") {
-			for (var keys = __getOwnPropNames(from), i = 0, n = keys.length, key; i < n; i++) {
-				key = keys[i];
+			for (let key of __getOwnPropNames(from)) {
 				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
 					__defProp(to, key, {
-						get: ((k) => from[k]).bind(null, key),
-						enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
 					});
 				}
 			}
@@ -54,7 +54,7 @@ _fr0st_query = __toESM(_fr0st_query, 1);
 			if ((marker & 65280) !== 65280 || length < 2 || end > view.byteLength) throw new Error("Invalid JPEG metadata.");
 			const start = offset + 4;
 			offset = end;
-			if (marker !== 65505 || length < 8 || view.getUint32(start) !== 1165519206 || view.getUint16(start + 4) !== 0) continue;
+			if (marker !== 65505 || length < 8 || view.getUint32(start) !== 0x45786966 || view.getUint16(start + 4) !== 0) continue;
 			const tiff = start + 6;
 			if (tiff + 8 > end) throw new Error("Truncated EXIF metadata.");
 			const order = view.getUint16(tiff);
@@ -285,8 +285,8 @@ _fr0st_query = __toESM(_fr0st_query, 1);
 						5,
 						7
 					].includes(orientation);
-					this.#previewWidth = Math.min(this.options.previewWidth, this.options.maxPreviewWidth ?? Infinity);
-					this.#previewHeight = Math.min(this.options.previewHeight, this.options.maxPreviewHeight ?? Infinity);
+					this.#previewWidth = Math.min(this.options.previewWidth, this.options.maxPreviewWidth ?? 1e400);
+					this.#previewHeight = Math.min(this.options.previewHeight, this.options.maxPreviewHeight ?? 1e400);
 					this.#canvasWidth = width;
 					this.#canvasHeight = height;
 					this.#offsetX = x ?? this.#canvasWidth / 2;
@@ -359,8 +359,8 @@ _fr0st_query = __toESM(_fr0st_query, 1);
 				height = size.height ?? size.width / ratio;
 			}
 			const ratio = width / height;
-			const maxWidth = this.options.maxWidth ?? Infinity;
-			const maxHeight = this.options.maxHeight ?? Infinity;
+			const maxWidth = this.options.maxWidth ?? 1e400;
+			const maxHeight = this.options.maxHeight ?? 1e400;
 			width = Math.min(width, maxWidth, maxHeight * ratio);
 			height = Math.min(height, maxHeight, maxWidth / ratio);
 			width = Math.max(1, Math.floor(width));
