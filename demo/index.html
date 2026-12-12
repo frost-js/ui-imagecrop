@@ -14,6 +14,7 @@
 </head>
 
 <body>
+    <a class="visually-hidden-focusable btn btn-primary" href="#top">Skip to examples</a>
     <header class="navbar bg-glass sticky-top border-bottom">
         <div class="container d-flex align-items-center justify-content-between gap-3">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#top">
@@ -31,7 +32,7 @@
         </div>
     </header>
 
-    <main class="container py-4 py-lg-5" id="top">
+    <main class="container py-4 py-lg-5" id="top" tabindex="-1">
         <section class="card border-0 overflow-hidden shadow-lg mb-5">
             <div class="card-body p-4 p-md-5 bg-ambient">
                 <span class="badge bg-primary-subtle text-primary-subtle mb-3">Frost UI component</span>
@@ -254,7 +255,10 @@
     <footer class="border-top bg-glass">
         <div class="container py-4 d-flex flex-wrap justify-content-between gap-2">
             <span class="text-body-secondary">Frost UI ImageCrop</span>
-            <a href="https://github.com/frost-js/ui-imagecrop">View the repository</a>
+            <div class="d-flex gap-3">
+                <a href="../README.md">API reference</a>
+                <a href="https://github.com/frost-js/ui-imagecrop">View the repository</a>
+            </div>
         </div>
     </footer>
 </body>
