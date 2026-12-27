@@ -1,6 +1,6 @@
 {
     "name": "@fr0st/ui-imagecrop",
-    "version": "3.0.3",
+    "version": "4.0.0",
     "private": false,
     "description": "Image cropping component for Frost UI with zoom, rotation, resizing, EXIF orientation, and canvas or image export.",
     "keywords": [
@@ -60,17 +60,17 @@
         "ios_saf >= 16.4"
     ],
     "devDependencies": {
-        "@fr0st/eslint-config": "^6.0.2",
-        "@fr0st/query": "^5.0.3",
-        "@fr0st/ui": "^4.0.4",
+        "@fr0st/eslint-config": "^7.0.0",
+        "@fr0st/query": "^6.0.0",
+        "@fr0st/ui": "^5.0.0",
         "@playwright/test": "^1.66.1",
         "eslint": "^10.17.0",
         "monocart-reporter": "^2.15.2",
         "vite": "^8.4.6"
     },
     "peerDependencies": {
-        "@fr0st/query": "^5.0.0",
-        "@fr0st/ui": "^4.0.0"
+        "@fr0st/query": "^6.0.0",
+        "@fr0st/ui": "^5.0.0"
     },
     "engines": {
         "node": "^24.15.0 || >=26"
