@@ -17,7 +17,7 @@ Image cropping for Frost UI with panning, zoom, quarter-turn rotation, resizing,
 - PNG/JPEG output as a data URL, Blob, or canvas
 - Original, viewport, and custom output dimensions with size limits
 - Async loading with cancellation and recovery from failed replacements
-- Frost UI v4 utilities with no component stylesheet or Sass
+- Frost UI utilities with no component stylesheet or Sass
 - Native `ImageCrop` class and `imagecrop` fQuery plugin
 - Existing-instance reuse with frozen resolved options
 - Prebuilt ESM and UMD bundles with source maps
@@ -199,6 +199,7 @@ Data attributes configure options; they do not initialize ImageCrop by themselve
 
 | Method | Returns | Description |
 | --- | --- | --- |
+| `ImageCrop.getInstance(node)` | `ImageCrop \| null` | Look up the existing instance without creating one. |
 | `ImageCrop.init(node, options?)` | `ImageCrop` | Return the existing instance for an element or create one. |
 | `dispose()` | `void` | Cancel loading, remove generated markup and registered state. Repeatable. |
 | `getBounds()` | `[number, number, number, number]` | Left, top, right, and bottom crop coordinates in the oriented/rotated image. |
@@ -280,7 +281,7 @@ const blob = await $('#crop').imagecrop('result', { type: 'blob' });
 $('#crop').imagecrop('dispose');
 ```
 
-Pass an options object to initialize every matched element, or pass a public method name followed by its arguments. The first component or method result is returned.
+Pass options to initialize each matched element or a method name followed by its arguments. The call returns the first instance or method result and does not support chaining. Calling `dispose` skips elements without an instance. Other methods initialize missing instances automatically.
 
 ## Accessibility
 
@@ -302,27 +303,13 @@ The viewport wrapper and canvas stay anchored to the physical left/top, and the 
 
 ## Browser support
 
-Tested with Chromium, Firefox, and WebKit through Playwright. Builds use Vite's `baseline-widely-available` target; the component also relies on the browser APIs required by Frost UI 4, FileReader, Blob/object URLs, and canvas image decoding/encoding.
+Browser targets are Chrome 111+, Edge 111+, Firefox 114+ and Safari 16.4+ on macOS and iOS. ImageCrop requires `FileReader`, `Blob`, object URLs and canvas support for decoding and encoding images.
 
 ## Development
 
-Install dependencies with `npm ci`, then install Playwright browsers with `npx playwright install --with-deps`.
+From a source checkout, run `npm ci` and `npm run build`, then open [the demo](./demo/index.html) in your browser. The demo loads its dependencies from jsDelivr.
 
-```bash
-npm test
-npm run lint
-npm run build
-```
-
-`npm test` rebuilds the bundles, then runs the Playwright suite in Chromium, Firefox, and WebKit. `npm run test:browser` runs the suite against the existing bundles, so rebuild after changing source files.
-
-After building, `npm run test:coverage` runs Chromium tests and writes coverage reports to `coverage/`.
-
-The test server uses port `3011` by default. Set `PORT` to use a different port.
-
-`npm run test:headed` and `npm run test:ui` also use the existing bundles and open headed browsers or the Playwright UI.
-
-After building, open [`demo/index.html`](./demo/index.html) in your browser. The demo uses the local build and loads its dependencies from jsDelivr.
+See [Contributing](./CONTRIBUTING.md) for linting and test instructions.
 
 ## License
 
